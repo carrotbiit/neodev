@@ -13,13 +13,28 @@ import './About.css'
 const BRIEF = [
   "NeoDev started because we noticed that most hackathons follow the same format, and we knew we could do better. In 2024, the first NeoDev was a huge hit among high schoolers, with over 70 students attending.",
   "With AI constantly improving, too many hackathons have become less about working together and more about cranking out code the fastest. It's just not as fun.",
-  "So how do we stand out? Big teams of ten, school versus school, and live pitching in front of judges and an audience. At our core, we're about collaboration and team dynamics.",
+  "So how do we stand out? Big teams of up to ten, school versus school, and live pitching in front of judges and an audience. At our core, we're about collaboration and team dynamics.",
   "The past two years have been incredible, watching students build real connections and bring big ideas to life together. We can’t wait to see what you create this December."
+]
+
+/*
+ * The logistics window under the drift. `href` turns a value into a link out.
+ */
+const DETAILS = [
+  {
+    key: 'Where',
+    value: 'UW IDEAs Clinic',
+    href: 'https://www.google.com/maps/search/?api=1&query=200+University+Ave+W%2C+Waterloo%2C+ON+N2L+3G5',
+    link: 'Open in Google Maps',
+  },
+  { key: 'When', value: 'December 12', note: '8:00 AM – 10:00 PM' },
+  { key: 'Teams', value: '6–10 people', note: 'School vs. school' },
+  { key: 'Food', value: 'Breakfast, lunch & dinner', note: 'All provided' },
 ]
 
 /** The three figures the front page leads with. */
 const STATS = [
-  { value: '$10000+', label: 'In prizes' },
+  { value: '$1000+', label: 'In prizes' },
   { value: '80+', label: 'Participants' },
   { value: '14', label: 'Hours' },
 ]
@@ -172,6 +187,35 @@ export default function AboutSection() {
             ))}
           </ul>
         </div>
+
+        <article className="event pop" aria-labelledby="event-title">
+          <div className="window-bar">
+            <span className="window-title" id="event-title">
+              event.txt
+            </span>
+            <span className="window-buttons" aria-hidden="true">
+              <i>_</i>
+              <i>□</i>
+              <i>✕</i>
+            </span>
+          </div>
+          <dl className="event-body">
+            {DETAILS.map((item) => (
+              <div key={item.key} className="event-item">
+                <dt>{item.key}</dt>
+                <dd>
+                  <strong>{item.value}</strong>
+                  {item.note && <span>{item.note}</span>}
+                  {item.href && (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.link} ↗
+                    </a>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </article>
 
         <section className="thanks" aria-labelledby="thanks-title">
           <h3 className="thanks-title" id="thanks-title">

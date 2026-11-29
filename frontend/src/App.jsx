@@ -11,8 +11,8 @@ import './App.css'
 
 /** Event details — swap these once the venue is locked in. */
 const EVENT = {
-  date: 'December',
-  year: '2026',
+  date: 'December 12',
+  venue: 'IDEAs Clinic',
 }
 
 /**
@@ -58,7 +58,7 @@ function App() {
           </h1>
           <p className="tagline">Neo Developers League</p>
           <p className="details">
-            {EVENT.date} <span aria-hidden="true">—</span> {EVENT.year}
+            {EVENT.date} <span aria-hidden="true">—</span> {EVENT.venue}
           </p>
           <div className="hero-actions">
             <a className="signup-cta" href={signup.href}>

@@ -656,6 +656,84 @@
   }
 }
 
+/* ----------------------------------------------- event details, a 2nd window */
+
+/* The brief's window again: same chrome, same bevel, laid out as a spec sheet. */
+.event {
+  margin-top: clamp(48px, 9vh, 96px);
+  padding: 3px;
+  background: var(--chrome);
+  color: var(--chrome-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--chrome-lit),
+    inset -2px -2px 0 var(--chrome-dark),
+    0 18px 40px rgba(18, 2, 38, 0.6),
+    0 0 26px rgba(255, 106, 213, 0.3);
+}
+
+.event-body {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 6px 4px 4px;
+}
+
+.event-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 26px);
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--chrome-dark),
+    inset -2px -2px 0 var(--chrome-lit);
+
+  dt {
+    font-family: var(--pixel);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #a12a8f;
+  }
+
+  dd {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  a {
+    color: #a12a8f;
+    text-underline-offset: 3px;
+
+    &:focus-visible {
+      outline: 2px dashed #ff6ad5;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .event-body {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .event-body {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ------------------------------------------------------------ the sponsors */
 
 .thanks {
