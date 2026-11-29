@@ -13,20 +13,18 @@ import './About.css'
 const BRIEF = [
   "NeoDev started because we noticed that most hackathons follow the same format, and we knew we could do better. In 2024, the first NeoDev was a huge hit among high schoolers, with over 70 students attending.",
   "With AI constantly improving, too many hackathons have become less about working together and more about cranking out code the fastest. It's just not as fun.",
-  "So how do we stand out? Big teams of ten, school versus school, and live pitching in front of judges and an audience. At our core, we're about collaboration and team dynamics.",
+  "So how do we stand out? Big teams of up to ten, school versus school, and live pitching in front of judges and an audience. At our core, we're about collaboration and team dynamics.",
   "The past two years have been incredible, watching students build real connections and bring big ideas to life together. We can’t wait to see what you create this December."
 ]
 
 /*
- * The logistics window under the drift. `href` turns a value into a link out;
- * the map link is a search rather than a pinned address so it follows Google's
- * own listing for the clinic.
+ * The logistics window under the drift. `href` turns a value into a link out.
  */
 const DETAILS = [
   {
     key: 'Where',
     value: 'UW IDEAs Clinic',
-    href: 'https://www.google.com/maps/search/?api=1&query=UW+IDEAs+Clinic+Waterloo',
+    href: 'https://www.google.com/maps/search/?api=1&query=200+University+Ave+W%2C+Waterloo%2C+ON+N2L+3G5',
     link: 'Open in Google Maps',
   },
   { key: 'When', value: 'December 12', note: '8:00 AM – 10:00 PM' },
