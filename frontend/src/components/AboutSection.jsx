@@ -17,6 +17,23 @@ const BRIEF = [
   "The past two years have been incredible, watching students build real connections and bring big ideas to life together. We can’t wait to see what you create this December."
 ]
 
+/*
+ * The logistics window under the drift. `href` turns a value into a link out;
+ * the map link is a search rather than a pinned address so it follows Google's
+ * own listing for the clinic.
+ */
+const DETAILS = [
+  {
+    key: 'Where',
+    value: 'UW IDEAs Clinic',
+    href: 'https://www.google.com/maps/search/?api=1&query=UW+IDEAs+Clinic+Waterloo',
+    link: 'Open in Google Maps',
+  },
+  { key: 'When', value: 'December 12', note: '8:00 AM – 10:00 PM' },
+  { key: 'Teams', value: '6–10 people', note: 'School vs. school' },
+  { key: 'Food', value: 'Breakfast, lunch & dinner', note: 'All provided' },
+]
+
 /** The three figures the front page leads with. */
 const STATS = [
   { value: '$10000+', label: 'In prizes' },
@@ -172,6 +189,35 @@ export default function AboutSection() {
             ))}
           </ul>
         </div>
+
+        <article className="event pop" aria-labelledby="event-title">
+          <div className="window-bar">
+            <span className="window-title" id="event-title">
+              event.txt
+            </span>
+            <span className="window-buttons" aria-hidden="true">
+              <i>_</i>
+              <i>□</i>
+              <i>✕</i>
+            </span>
+          </div>
+          <dl className="event-body">
+            {DETAILS.map((item) => (
+              <div key={item.key} className="event-item">
+                <dt>{item.key}</dt>
+                <dd>
+                  <strong>{item.value}</strong>
+                  {item.note && <span>{item.note}</span>}
+                  {item.href && (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.link} ↗
+                    </a>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </article>
 
         <section className="thanks" aria-labelledby="thanks-title">
           <h3 className="thanks-title" id="thanks-title">
