@@ -5,6 +5,7 @@ import photoFour from '../assets/2024/2024-4.webp'
 import logoCodecrafters from '../assets/sponsorlogos/codecrafters.svg'
 import logoN8n from '../assets/sponsorlogos/n8n.webp'
 import logoYcf from '../assets/sponsorlogos/ycf.webp'
+import logoWrightPlan from '../assets/sponsorlogos/wrightplan.webp'
 import PalmTree from './PalmTree'
 import usePopIn from './usePopIn'
 import './About.css'
@@ -61,6 +62,7 @@ const SPONSORS = [
   { name: 'CodeCrafters', href: 'https://codecrafters.io', src: logoCodecrafters, height: 96, dark: true },
   { name: 'n8n', href: 'https://n8n.io', src: logoN8n, height: 60 },
   { name: 'Youth Creativity Fund', href: 'https://youthcreativityfund.ca', src: logoYcf, height: 168, dark: true },
+  { name: 'WrightPlan', href: 'https://wrightplan.com', src: logoWrightPlan, height: 100, dark: true },
 ]
 
 /** Menu titles on the brief window. Decorative — they do not open anything. */
