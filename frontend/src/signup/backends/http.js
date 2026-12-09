@@ -6,7 +6,7 @@
  *
  * ---------------------------------------------------------------- the routes
  *
- *   POST /api/auth/register/   { email, password, password_confirm, grade }
+ *   POST /api/auth/register/   { email, password, password_confirm, grade, first_name }
  *                              → 201 { access, refresh, user }
  *   POST /api/auth/login/      { username: email, password } → { access, refresh }
  *   POST /api/auth/refresh/    { refresh } → { access, refresh }   (client.js)
@@ -16,9 +16,12 @@
  *   POST /api/entry_form/mine/submit/ { ...answers } → entry form   submit
  *
  * The backend's user:
- *   { id, username, email, grade, date_joined, entry_form: null | {
- *       first_name, last_name, school, answer, dietary_restrictions,
- *       other_needs, status, updated_at, submitted_at } }
+ *   { id, username, email, first_name, last_name, school, grade, date_joined,
+ *     entry_form: null | {
+ *       first_name, last_name, school, answer1, answer2, answer3, hackathons,
+ *       dietary_restrictions, other_needs, status, updated_at, submitted_at } }
+ *
+ * Name and school are kept on the account; the entry form reads them from it.
  *
  * Validation errors come back per field ({ "email": ["…"] }); FIELD_NAMES
  * puts each under the matching input on the page.
@@ -79,9 +82,11 @@ function toApiFields(fields) {
   return body
 }
 
-function fromApiForm(form) {
+function fromApiForm(form, raw) {
   if (!form) {
-    return { status: 'not_started', fields: {}, updatedAt: null, submittedAt: null }
+    /* No application yet: start it from what the account already knows. */
+    const fields = { firstName: raw.first_name ?? '', lastName: raw.last_name ?? '', school: raw.school ?? '' }
+    return { status: 'not_started', fields, updatedAt: null, submittedAt: null }
   }
   return {
     status: STATUSES[form.status] ?? 'not_started',
@@ -99,9 +104,10 @@ function fromApiUser(raw) {
   profile = raw
   return toUser({
     email: raw.email,
+    firstName: raw.first_name,
     grade: raw.grade,
     createdAt: raw.date_joined,
-    application: fromApiForm(raw.entry_form),
+    application: fromApiForm(raw.entry_form, raw),
   })
 }
 
@@ -125,6 +131,7 @@ export async function signUp(values) {
       password: body.password,
       password_confirm: values.confirm,
       grade: Number(body.grade),
+      first_name: body.firstName,
     })
     setTokens(data)
     return data.user ? fromApiUser(data.user) : await fetchMe()
@@ -180,7 +187,9 @@ async function writeApplication(method, url, fields) {
   try {
     const { data: form } = await api.request({ method, url, data: toApiFields(fields) })
     if (!profile) return await fetchMe()
-    return fromApiUser({ ...profile, entry_form: form })
+    /* A save writes name and school to the account too, so keep those current. */
+    const { first_name, last_name, school } = form
+    return fromApiUser({ ...profile, first_name, last_name, school, entry_form: form })
   } catch (error) {
     throw toAccountError(error)
   }

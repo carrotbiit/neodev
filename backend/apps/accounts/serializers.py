@@ -22,7 +22,15 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
             'invalid': 'Enter your grade as a number, like 9.',
         },
     )
-    first_name = serializers.CharField(required=False, allow_blank=True)
+    # Asked for at sign-up so the page can greet the applicant by name from
+    # their first log-in, before they have opened the application.
+    first_name = serializers.CharField(
+        max_length=150,
+        error_messages={
+            'required': 'Enter your first name.',
+            'blank': 'Enter your first name.',
+        },
+    )
     last_name = serializers.CharField(required=False, allow_blank=True)
     school = serializers.CharField(required=False, allow_blank=True)
 

@@ -101,7 +101,10 @@ export function normaliseEmail(email) {
 }
 
 /** Checks the create-account form and returns what should be sent. */
-export function validateSignUp({ email, password, confirm, grade }) {
+export function validateSignUp({ firstName, email, password, confirm, grade }) {
+  const tidyName = String(firstName ?? '').trim()
+  if (!tidyName) throw new AccountError('Enter your first name.', 'firstName')
+
   const tidyEmail = normaliseEmail(email)
   if (!EMAIL_RE.test(tidyEmail)) throw new AccountError('Enter a valid email address.', 'email')
   if (String(password).length < 8)
@@ -114,7 +117,7 @@ export function validateSignUp({ email, password, confirm, grade }) {
   if (gradeNumber > MAX_GRADE)
     throw new AccountError('Neodev is only open to students in high school and below.', 'grade')
 
-  return { email: tidyEmail, password, grade: String(gradeNumber) }
+  return { firstName: tidyName, email: tidyEmail, password, grade: String(gradeNumber) }
 }
 
 export function validateLogIn({ email, password }) {
@@ -143,14 +146,17 @@ export function validateSubmission(fields) {
  * The account as the page uses it, from whatever a backend handed back. Fills
  * in anything missing so a partial response cannot crash the desktop.
  *
- *   { email, grade, createdAt,
+ *   { email, firstName, grade, createdAt,
  *     application: { status, fields, updatedAt, submittedAt } }
+ *
+ * `firstName` is '' for accounts made before sign-up asked for it.
  */
 export function toUser(raw) {
   if (!raw || typeof raw !== 'object' || !raw.email) return null
   const app = raw.application ?? {}
   return {
     email: String(raw.email),
+    firstName: String(raw.firstName ?? '').trim(),
     grade: String(raw.grade ?? ''),
     createdAt: raw.createdAt ?? null,
     application: {

@@ -75,6 +75,8 @@ export default function SignupPage() {
   const [user, setUser] = useState(undefined)
   /* Set when the server ends the session mid-visit, so log-on can say why. */
   const [expired, setExpired] = useState(false)
+  /* The user just logged in or signed up, while their welcome note is up. */
+  const [welcome, setWelcome] = useState(null)
 
   useEffect(() => {
     restoreSession().then(setUser)
@@ -128,6 +130,8 @@ export default function SignupPage() {
         onUser={(next) => {
           setExpired(false)
           setUser(next)
+          /* Not for denied applicants: the waiting note promises an acceptance. */
+          if (next.application.status !== 'declined') setWelcome(next)
         }}
       />
     )
@@ -163,6 +167,8 @@ export default function SignupPage() {
             Back to home page
           </a>
         </footer>
+
+        {welcome && <WelcomePopup user={welcome} onClose={() => setWelcome(null)} />}
       </div>
 
       <CursorMascot />
@@ -281,7 +287,7 @@ function describe(id, error, hint) {
 
 function LoginScreen({ onUser, expired }) {
   const [mode, setMode] = useState('login')
-  const [values, setValues] = useState({ email: '', password: '', confirm: '', grade: '' })
+  const [values, setValues] = useState({ firstName: '', email: '', password: '', confirm: '', grade: '' })
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
   const uid = useId()
@@ -344,9 +350,25 @@ function LoginScreen({ onUser, expired }) {
             </p>
           )}
 
+          {creating && (
+            <Field label="First name" id={id('firstName')} error={fieldError('firstName')}>
+              <input
+                ref={firstField}
+                className="input"
+                type="text"
+                autoComplete="given-name"
+                maxLength={150}
+                value={values.firstName}
+                onChange={set('firstName')}
+                {...describe(id('firstName'), fieldError('firstName'))}
+                required
+              />
+            </Field>
+          )}
+
           <Field label="Email" id={id('email')} error={fieldError('email')}>
             <input
-              ref={firstField}
+              ref={creating ? undefined : firstField}
               className="input"
               type="email"
               autoComplete="email"
@@ -417,6 +439,79 @@ function LoginScreen({ onUser, expired }) {
         </form>
       </Window>
     </div>
+  )
+}
+
+/* --------------------------------------------------------------- welcome */
+
+const DISCORD_URL = 'https://discord.gg/mVCrTtdBM'
+
+/**
+ * The note that greets an applicant each time they log in or make an account.
+ * It is not a window on the machine's desktop: it sits over the whole page, a
+ * real modal `<dialog>`, so Escape, the close button and OK all dismiss it,
+ * and the page behind cannot be used until it is gone. Accepted applicants
+ * are reminded to confirm; everyone still waiting is told the date.
+ */
+function WelcomePopup({ user, onClose }) {
+  const ref = useRef(null)
+  const okRef = useRef(null)
+  const titleId = useId()
+  const name = user.firstName
+  const accepted = user.application.status === 'accepted'
+
+  useEffect(() => {
+    const dialog = ref.current
+    /* StrictMode runs this twice, and the dialog is already open the second time. */
+    if (!dialog.open) dialog.showModal()
+    okRef.current?.focus()
+  }, [])
+
+  const dismiss = () => ref.current?.close()
+
+  return (
+    <dialog ref={ref} className="welcome" aria-labelledby={titleId} onClose={onClose}>
+      <div className="win win--pink">
+        <header className="win-bar">
+          <h2 className="win-title" id={titleId}>
+            {accepted ? 'Welcome back' : 'Welcome'}
+          </h2>
+          <div className="win-controls">
+            <button type="button" className="win-btn" onClick={dismiss} aria-label="Close">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+        </header>
+        <div className="win-body welcome-body">
+          {accepted ? (
+            <>
+              <p>
+                Hi again{name ? ` ${name}` : ''}, make sure you&rsquo;ve replied to our email to confirm your spot,
+                and submitted your forms! We&rsquo;re looking forward to seeing you December 12.
+              </p>
+              <p>
+                Join our{' '}
+                <a href={DISCORD_URL} target="_blank" rel="noreferrer">
+                  Discord
+                </a>{' '}
+                for more info!
+              </p>
+            </>
+          ) : (
+            <p>
+              Hi {name || 'there'}, the Neodev Hackathon is on December 12, and we still have many spots available!
+              Check your email soon for an acceptance, and make sure to reply to confirm your spot. See you soon this
+              Saturday!
+            </p>
+          )}
+          <div className="form-actions">
+            <button ref={okRef} type="button" className="btn btn--primary" onClick={dismiss}>
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
   )
 }
 

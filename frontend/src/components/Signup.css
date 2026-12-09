@@ -46,6 +46,10 @@
   --ok: #1d7a4a;
   --ok-bg: #d9f7e6;
 
+  /* The welcome note: a link on paper (as on about.txt), and the dimmed room behind it. */
+  --link: #a12a8f;
+  --scrim: rgba(8, 2, 20, 0.72);
+
   /*
    * Exactly one screen tall, and never taller: the page does not scroll.
    * Every box from here down to the windows passes its height on with
@@ -560,6 +564,60 @@
   &:focus-visible {
     outline: 1px dotted var(--chrome-ink);
     outline-offset: -5px;
+  }
+}
+
+/* -------------------------------------------------------------- welcome
+
+   The note shown on logging in or signing up. Not on the machine's screen:
+   a window of the same chrome lifted out over the whole page, with the room
+   dimmed behind it. The <dialog> is only a frame; the window is its face. */
+
+.welcome {
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+
+  .win {
+    max-height: calc(100svh - 32px);
+    box-shadow:
+      inset 2px 2px 0 var(--chrome-lit),
+      inset -2px -2px 0 var(--chrome-dark),
+      6px 6px 0 rgba(0, 0, 0, 0.5),
+      0 0 50px rgba(255, 106, 213, 0.3);
+  }
+
+  /* Older engines don't let ::backdrop read the page's custom properties. */
+  &::backdrop {
+    background: var(--scrim, rgba(8, 2, 20, 0.72));
+  }
+}
+
+.welcome-body {
+  display: grid;
+  gap: 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--link);
+    font-weight: 600;
+    text-underline-offset: 3px;
+
+    &:focus-visible {
+      outline: 2px dotted currentColor;
+      outline-offset: 2px;
+    }
   }
 }
 
