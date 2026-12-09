@@ -45,10 +45,6 @@ Applications are reviewed at http://localhost:8000/admin/ under **Entry forms**.
 Change an application's status there (Accepted, Waitlist, Denied) and the
 applicant sees it in the Status window the next time they open the page.
 
-To run the backend tests (start in `root/backend`, venv active):
-
-> \> $env:THROTTLE_MAX_QUEUE_LENGTH=1000; python manage\.py test apps
-
 **Local frontend setup:**
 
 (powershell)
