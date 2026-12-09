@@ -6,6 +6,8 @@ import logoCodecrafters from '../assets/sponsorlogos/codecrafters.svg'
 import logoN8n from '../assets/sponsorlogos/n8n.webp'
 import logoYcf from '../assets/sponsorlogos/ycf.webp'
 import logoWrightPlan from '../assets/sponsorlogos/wrightplan.webp'
+import logoDominos from '../assets/sponsorlogos/dominos.webp'
+import logoTheChefSignature from '../assets/sponsorlogos/thechefsignature.png'
 import PalmTree from './PalmTree'
 import usePopIn from './usePopIn'
 import './About.css'
@@ -62,7 +64,9 @@ const SPONSORS = [
   { name: 'CodeCrafters', href: 'https://codecrafters.io', src: logoCodecrafters, height: 96, dark: true },
   { name: 'n8n', href: 'https://n8n.io', src: logoN8n, height: 60 },
   { name: 'Youth Creativity Fund', href: 'https://youthcreativityfund.ca', src: logoYcf, height: 168, dark: true },
-  { name: 'WrightPlan', href: 'https://wrightplan.com', src: logoWrightPlan, height: 100, dark: true },
+  { name: 'WrightPlan', href: 'https://wrightplan.com', src: logoWrightPlan, height: 90, dark: false },
+  {name: 'Domino\'s Pizza', href: 'https://www.dominos.ca/', src: logoDominos, height: 150, dark: false },
+  {name: 'The Chef Signature', href: 'https://thechefsignature.ca/', src: logoTheChefSignature, height: 168, dark: false },
 ]
 
 /** Menu titles on the brief window. Decorative — they do not open anything. */
