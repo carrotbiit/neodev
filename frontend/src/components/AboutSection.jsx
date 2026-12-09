@@ -65,8 +65,8 @@ const SPONSORS = [
   { name: 'n8n', href: 'https://n8n.io', src: logoN8n, height: 60 },
   { name: 'Youth Creativity Fund', href: 'https://youthcreativityfund.ca', src: logoYcf, height: 168, dark: true },
   { name: 'WrightPlan', href: 'https://wrightplan.com', src: logoWrightPlan, height: 90, dark: false },
-  {name: 'Domino\'s Pizza', href: 'https://www.dominos.ca/', src: logoDominos, height: 150, dark: false },
-  {name: 'The Chef Signature', href: 'https://thechefsignature.ca/', src: logoTheChefSignature, height: 168, dark: false },
+  { name: 'Domino\'s Pizza', href: 'https://www.dominos.ca/', src: logoDominos, height: 150, dark: false },
+  { name: 'The Chef Signature', href: 'https://thechefsignature.ca/', src: logoTheChefSignature, height: 168, dark: false },
 ]
 
 /** Menu titles on the brief window. Decorative — they do not open anything. */
