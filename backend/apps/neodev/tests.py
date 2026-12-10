@@ -19,8 +19,12 @@ PASSWORD = 'correct-horse-battery'
 
 class SignupFlowTests(APITestCase):
 
-    def register(self, email='Student@School.org', grade=10, **extra):
-        body = {'email': email, 'password': PASSWORD, 'password_confirm': PASSWORD, 'grade': grade, **extra}
+    def register(self, email='Student@School.org', grade=10, first_name='Ada', **extra):
+        # The page sends the email as the username as well.
+        body = {
+            'username': email, 'email': email, 'password': PASSWORD, 'password_confirm': PASSWORD,
+            'grade': grade, 'first_name': first_name, **extra,
+        }
         return self.client.post('/api/auth/register/', body, format='json')
 
     def authorize(self, access):
@@ -37,7 +41,13 @@ class SignupFlowTests(APITestCase):
         self.assertEqual(user['email'], 'student@school.org')  # normalised
         self.assertEqual(user['username'], 'student@school.org')
         self.assertEqual(user['grade'], 10)
+        self.assertEqual(user['first_name'], 'Ada')
         self.assertIsNone(user['entry_form'])
+
+    def test_register_requires_first_name(self):
+        response = self.register(first_name='   ')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(str(response.data['first_name'][0]), 'Enter your first name.')
 
     def test_register_rejects_duplicate_email_case_insensitively(self):
         self.register()
@@ -53,13 +63,19 @@ class SignupFlowTests(APITestCase):
         )
 
     def test_register_runs_password_validators(self):
-        body = {'email': 'a@b.org', 'password': 'password', 'password_confirm': 'password', 'grade': 9}
+        body = {
+            'username': 'a@b.org', 'email': 'a@b.org', 'password': 'password', 'password_confirm': 'password',
+            'grade': 9, 'first_name': 'Ada',
+        }
         response = self.client.post('/api/auth/register/', body, format='json')
         self.assertEqual(response.status_code, 400)
         self.assertIn('password', response.data)
 
     def test_register_rejects_mismatched_confirmation(self):
-        body = {'email': 'a@b.org', 'password': PASSWORD, 'password_confirm': 'different-one', 'grade': 9}
+        body = {
+            'username': 'a@b.org', 'email': 'a@b.org', 'password': PASSWORD, 'password_confirm': 'different-one',
+            'grade': 9, 'first_name': 'Ada',
+        }
         response = self.client.post('/api/auth/register/', body, format='json')
         self.assertEqual(response.status_code, 400)
         self.assertIn('password_confirm', response.data)
