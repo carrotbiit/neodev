@@ -79,7 +79,11 @@ export default function SignupPage() {
   const [welcome, setWelcome] = useState(null)
 
   useEffect(() => {
-    restoreSession().then(setUser)
+    restoreSession().then((restored) => {
+    setUser(restored)
+    /* Same rule as log-in: not for denied applicants. */
+    if (restored && restored.application.status !== 'declined') setWelcome(restored)
+  })
   }, [])
 
   useEffect(() => {
@@ -168,7 +172,7 @@ export default function SignupPage() {
           </a>
         </footer>
 
-        {welcome && <WelcomePopup user={welcome} onClose={() => setWelcome(null)} />}
+        {welcome && !booting && <WelcomePopup user={welcome} onClose={() => setWelcome(null)} />}
       </div>
 
       <CursorMascot />
@@ -500,7 +504,7 @@ function WelcomePopup({ user, onClose }) {
             </>
           ) : (
             <p>
-              Hi {name || 'there'}, the Neodev Hackathon is on December 12, and we still have many spots available!
+              Hi {name || 'there'}, the <span className="gradient-text">Neodev Hackathon</span> is on December 12, and we still have many spots available!
               Check your email soon for an acceptance, and make sure to reply to confirm your spot. See you soon this
               Saturday!
             </p>
