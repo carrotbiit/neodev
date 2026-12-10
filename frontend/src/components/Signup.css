@@ -11,6 +11,13 @@
    Type comes from the --fs-* steps only.
    ========================================================================== */
 
+.welcome-check {
+  display: block;
+  margin: 0 auto 12px;
+  width: 80px;
+  height: auto;
+}
+
 .signup-page {
   /* The case: the shared chrome, a shade warmer, like sun-yellowed plastic. */
   --case: #d8cfe4;

@@ -485,8 +485,9 @@ function WelcomePopup({ user, onClose }) {
         <div className="win-body welcome-body">
           {accepted ? (
             <>
+              <img className="welcome-check" src="/green-check.webp" alt="" width="80" height="80" />
               <p>
-                Hi again{name ? ` ${name}` : ''}, make sure you&rsquo;ve replied to our email to confirm your spot,
+                Hi again{name ? ` ${name}` : ''}, you're accepted! Make sure you&rsquo;ve replied to our email to confirm your spot,
                 and submitted your forms! We&rsquo;re looking forward to seeing you December 12.
               </p>
               <p>
