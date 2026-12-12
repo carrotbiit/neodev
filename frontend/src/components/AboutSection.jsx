@@ -27,7 +27,7 @@ const DETAILS = [
   {
     key: 'Where',
     value: 'UW IDEAs Clinic',
-    href: 'https://www.google.com/maps/search/?api=1&query=200+University+Ave+W%2C+Waterloo%2C+ON+N2L+3G5',
+    href: 'https://www.google.com/maps/place/University+of+Waterloo+%7C+Faculty+Of+Engineering/@43.4727999,-80.5400101,17z/data=!4m6!3m5!1s0x882bf58c521711c7:0x5aa336ae642cf189!8m2!3d43.4727999!4d-80.5400101!16zL20vMGM4aF84',
     link: 'Open in Google Maps',
   },
   { key: 'When', value: 'December 12', note: '8:00 AM – 10:00 PM' },
