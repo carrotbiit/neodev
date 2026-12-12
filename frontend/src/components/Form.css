@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Acceptance form — the sponsor page's frame (Sponsor.css) with one window
+   in it: the Google Form, embedded, in the site's bevelled chrome.
+   ========================================================================== */
+
+/* Border-box, so the padding Sponsor.css gives this column stays inside 100% on a phone. */
+.form-main {
+  box-sizing: border-box;
+  width: min(860px, 100%);
+}
+
+.form-head {
+  padding: clamp(28px, 5vh, 56px) 0 clamp(20px, 3vh, 32px);
+  text-align: left;
+}
+
+.form-lede {
+  max-width: 62ch;
+  margin: 18px 0 0;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* The window: raised chrome, a pink title bar, and the form sunk into it. */
+.form-win {
+  padding: 3px;
+  background: var(--chrome);
+  color: var(--chrome-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--chrome-lit),
+    inset -2px -2px 0 var(--chrome-dark),
+    8px 8px 0 rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(255, 106, 213, 0.25);
+  text-align: left;
+}
+
+.form-win-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 8px;
+  color: #fff;
+  background: linear-gradient(90deg, #6d1a7a 0%, #c13bd6 55%, #ff6ad5 100%);
+}
+
+.form-win-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.form-win-title {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* A chrome button in the title bar, where the window controls would sit. */
+.form-win-out {
+  margin-left: auto;
+  padding: 6px 10px;
+  font-family: var(--pixel);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--chrome-ink);
+  background: var(--chrome);
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-lit),
+    inset -1px -1px 0 var(--chrome-dark);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--chrome-lit);
+  }
+
+  &:active {
+    box-shadow:
+      inset 1px 1px 0 var(--chrome-dark),
+      inset -1px -1px 0 var(--chrome-lit);
+  }
+}
+
+/*
+ * A frame has no height of its own, and Google's form does not tell the page
+ * how tall it is, so this is set: tall enough for the form as it stands, and
+ * it scrolls inside if the form grows. Google's own lavender sits behind it so
+ * it doesn't load into a white void.
+ */
+.form-frame {
+  position: relative;
+  height: min(860px, 78svh);
+  margin-top: 4px;
+  background: #f0ebf8;
+  box-shadow:
+    inset 2px 2px 0 var(--chrome-dark),
+    inset -2px -2px 0 var(--chrome-lit);
+
+  iframe {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    border: 0;
+  }
+}
+
+.form-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chrome-ink);
+}
+
+@media (max-width: 480px) {
+  .form-win-title {
+    display: none;
+  }
+}

@@ -21,6 +21,9 @@ const NAV = [
  */
 const SPONSOR = { label: 'Sponsor', href: '/sponsor' }
 
+/** The acceptance form: another document, open to anyone, no account needed. */
+const FORM = { label: 'Form', href: '/form' }
+
 /*
  * The sign-up page is another document, so this is a navigation like Sponsor.
  * Its words and address depend on whether the reader is signed in — Sign Up,
@@ -43,7 +46,7 @@ const SOCIALS = [
 ]
 
 /**
- * @param {'home' | 'sponsor'} [page]
+ * @param {'home' | 'sponsor' | 'form'} [page]
  *   Which of the site's documents this masthead is being drawn on. It is
  *   the one thing the bar cannot work out for itself, and both of the things
  *   below that make a link smart are decided by it.
@@ -54,6 +57,7 @@ const SOCIALS = [
  */
 export default function Masthead({ page = 'home' }) {
   const onSponsor = page === 'sponsor'
+  const onForm = page === 'form'
   const onHome = page === 'home'
 
   /*
@@ -69,7 +73,8 @@ export default function Masthead({ page = 'home' }) {
   const signup = signupLink(useSignedIn())
 
   /*
-   * Clicking Sponsor while already on the sponsor page. Left alone it would
+   * Clicking Sponsor while already on the sponsor page (or Form on the form
+   * page). Left alone it would
    * fetch and rebuild the page the reader is already looking at, which reads
    * as a link that does nothing but flicker. Ride to the top instead — the
    * same thing every other link in this bar does, which is scroll.
@@ -79,8 +84,8 @@ export default function Masthead({ page = 'home' }) {
    * crossing for it to cut across. The title screen's links must go through
    * `seekTo`; see the scrolling section of CLAUDE.md.
    */
-  const onSponsorClick = (event) => {
-    if (!onSponsor) return
+  const toTopIf = (here) => (event) => {
+    if (!here) return
     if (event.defaultPrevented || event.button !== 0) return
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
@@ -104,13 +109,18 @@ export default function Masthead({ page = 'home' }) {
               /* Screen readers announce the page the reader is on rather than
                  offering it as somewhere to go. */
               aria-current={onSponsor ? 'page' : undefined}
-              onClick={onSponsorClick}
+              onClick={toTopIf(onSponsor)}
             >
               {SPONSOR.label}
             </a>
           </li>
           <li>
             <a href={signup.href}>{signup.label}</a>
+          </li>
+          <li>
+            <a href={FORM.href} aria-current={onForm ? 'page' : undefined} onClick={toTopIf(onForm)}>
+              {FORM.label}
+            </a>
           </li>
         </ul>
       </nav>

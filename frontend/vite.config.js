@@ -21,6 +21,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         sponsor: resolve(import.meta.dirname, 'sponsor.html'),
         signup: resolve(import.meta.dirname, 'signup.html'),
+        form: resolve(import.meta.dirname, 'form.html'),
       },
     },
   },
