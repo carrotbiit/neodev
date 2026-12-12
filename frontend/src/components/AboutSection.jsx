@@ -27,7 +27,7 @@ const DETAILS = [
   {
     key: 'Where',
     value: 'UW IDEAs Clinic',
-    href: 'https://www.google.com/maps/search/?api=1&query=200+University+Ave+W%2C+Waterloo%2C+ON+N2L+3G5',
+    href: 'https://www.google.com/maps/place/Pearl+Sullivan+Engineering+Building+(PSE)/@43.4730453,-80.5420988,17z/data=!3m1!4b1!4m6!3m5!1s0x882bf403ba0150eb:0xebbfa4342ecc7943!8m2!3d43.4730414!4d-80.5395239!16s%2Fg%2F11bz_y_9ry?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
     link: 'Open in Google Maps',
   },
   { key: 'When', value: 'December 12', note: '8:00 AM – 10:00 PM' },
